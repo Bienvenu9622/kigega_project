@@ -1,0 +1,598 @@
+.statistics-screen {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+}
+
+.statistics-header {
+  background: linear-gradient(135deg, #2e7d32 0%, #4caf50 100%);
+  color: white;
+  padding: 24px 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.statistics-title {
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0 0 16px 0;
+}
+
+.period-filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.period-filter {
+  background-color: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: white;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.period-filter:hover {
+  background-color: rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+.period-filter.active {
+  background-color: white;
+  color: #2e7d32;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.statistics-content {
+  padding: 24px 20px;
+}
+
+.stats-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.stat-card {
+  background-color: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  transition: all 0.3s ease;
+  animation: fadeInUp 0.5s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.stat-card-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+.stat-card-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.stat-card-label {
+  font-size: 12px;
+  color: #757575;
+  margin: 0 0 4px 0;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.stat-card-value {
+  font-size: 20px;
+  font-weight: 700;
+  color: #212121;
+  margin: 0;
+  word-break: break-word;
+}
+
+.stat-card-subtitle {
+  font-size: 11px;
+  color: #9e9e9e;
+  margin: 4px 0 0 0;
+  font-weight: 400;
+}
+
+.statistics-section {
+  background-color: white;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  animation: fadeInUp 0.5s ease;
+  transition: all 0.3s ease;
+}
+
+.statistics-section:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.section-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #212121;
+  margin: 0 0 16px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.chart-container {
+  margin-top: 16px;
+}
+
+.no-data {
+  text-align: center;
+  color: #757575;
+  padding: 40px 0;
+  margin: 0;
+  font-size: 14px;
+}
+
+.category-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.category-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  border-left: 4px solid transparent;
+}
+
+.category-item:hover {
+  background-color: #f0f0f0;
+  transform: translateX(4px);
+}
+
+.category-color {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.category-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.category-name-wrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.category-name {
+  font-size: 16px;
+  font-weight: 500;
+  color: #212121;
+}
+
+.category-percentage {
+  font-size: 14px;
+  font-weight: 600;
+  color: #757575;
+}
+
+.category-amount-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  position: relative;
+}
+
+.category-amount {
+  font-size: 18px;
+  font-weight: 600;
+  color: #2e7d32;
+}
+
+.category-progress-bar {
+  height: 4px;
+  border-radius: 2px;
+  transition: width 0.5s ease;
+  opacity: 0.3;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .stats-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .stat-card {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .period-filters {
+    justify-content: center;
+  }
+
+  .period-filter {
+    font-size: 12px;
+    padding: 6px 12px;
+  }
+}
+
+/* Alertes */
+.alerts-section {
+  margin-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.alert {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  animation: slideInRight 0.3s ease;
+}
+
+.alert svg {
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.alert-warning {
+  background-color: #fff3cd;
+  color: #856404;
+  border-left: 4px solid #ffc107;
+}
+
+.alert-error {
+  background-color: #f8d7da;
+  color: #721c24;
+  border-left: 4px solid #dc3545;
+}
+
+.alert-info {
+  background-color: #d1ecf1;
+  color: #0c5460;
+  border-left: 4px solid #17a2b8;
+}
+
+/* Comparaison période précédente */
+.comparison-section {
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+}
+
+.comparison-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.comparison-item {
+  background-color: white;
+  padding: 16px;
+  border-radius: 8px;
+  text-align: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.comparison-label {
+  font-size: 12px;
+  color: #757575;
+  margin: 0 0 8px 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.comparison-value {
+  font-size: 18px;
+  font-weight: 700;
+  color: #212121;
+  margin: 0;
+}
+
+.comparison-item.increase .comparison-value {
+  color: #d32f2f;
+}
+
+.comparison-item.decrease .comparison-value {
+  color: #2e7d32;
+}
+
+/* Budget vs dépenses */
+.budget-section {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.budget-section .section-title {
+  color: white;
+}
+
+.budget-comparison {
+  margin-top: 16px;
+}
+
+.budget-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.budget-stat-item {
+  background-color: rgba(255, 255, 255, 0.2);
+  padding: 16px;
+  border-radius: 8px;
+  text-align: center;
+  backdrop-filter: blur(10px);
+}
+
+.budget-stat-label {
+  display: block;
+  font-size: 12px;
+  opacity: 0.9;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.budget-stat-value {
+  display: block;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.budget-stat-item.over .budget-stat-value {
+  color: #ffcdd2;
+}
+
+.budget-stat-item.remaining .budget-stat-value {
+  color: #c8e6c9;
+}
+
+.budget-progress-wrapper {
+  position: relative;
+}
+
+.budget-progress-bar-container {
+  width: 100%;
+  height: 24px;
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+}
+
+.budget-progress-bar {
+  height: 100%;
+  background-color: #4caf50;
+  transition: width 0.5s ease;
+  border-radius: 12px;
+}
+
+.budget-progress-bar.over-budget {
+  background-color: #f44336;
+}
+
+.budget-percentage {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 12px;
+  font-weight: 700;
+  color: white;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* Top dépenses */
+.top-expenses-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.top-expense-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  border-left: 4px solid #2e7d32;
+}
+
+.top-expense-item:hover {
+  background-color: #f0f0f0;
+  transform: translateX(4px);
+}
+
+.top-expense-rank {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #2e7d32 0%, #4caf50 100%);
+  color: white;
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.top-expense-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.top-expense-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.top-expense-category {
+  font-size: 16px;
+  font-weight: 600;
+  color: #212121;
+}
+
+.top-expense-amount {
+  font-size: 18px;
+  font-weight: 700;
+  color: #2e7d32;
+}
+
+.top-expense-description {
+  font-size: 14px;
+  color: #757575;
+  margin: 4px 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.top-expense-date {
+  font-size: 12px;
+  color: #9e9e9e;
+  margin: 4px 0 0 0;
+}
+
+/* Statistiques par jour de la semaine */
+.weekday-stats-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.weekday-stat-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.weekday-stat-item:hover {
+  background-color: #f0f0f0;
+  transform: translateY(-2px);
+}
+
+.weekday-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: #212121;
+}
+
+.weekday-details {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.weekday-total {
+  font-size: 16px;
+  font-weight: 700;
+  color: #2e7d32;
+}
+
+.weekday-count {
+  font-size: 12px;
+  color: #757575;
+}
+
+.weekday-average {
+  font-size: 12px;
+  color: #9e9e9e;
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (max-width: 480px) {
+  .stats-cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .statistics-content {
+    padding: 16px;
+  }
+
+  .statistics-section {
+    padding: 16px;
+  }
+
+  .comparison-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .budget-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .weekday-stats-list {
+    grid-template-columns: 1fr;
+  }
+}
+

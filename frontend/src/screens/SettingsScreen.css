@@ -1,0 +1,324 @@
+.settings-screen {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+}
+
+.settings-header {
+  background: linear-gradient(135deg, #2e7d32 0%, #4caf50 100%);
+  color: white;
+  padding: 24px 20px;
+}
+
+.settings-title {
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.settings-content {
+  padding: 24px 20px;
+}
+
+.settings-section {
+  background-color: white;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 24px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.section-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #212121;
+  margin: 0 0 16px 0;
+}
+
+.profile-info {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 0;
+}
+
+.profile-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #2e7d32 0%, #4caf50 100%);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.profile-details {
+  flex: 1;
+}
+
+.profile-name {
+  font-size: 18px;
+  font-weight: 600;
+  color: #212121;
+  margin: 0 0 4px 0;
+}
+
+.profile-email {
+  font-size: 14px;
+  color: #757575;
+  margin: 0;
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  color: #212121;
+  margin-bottom: 8px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 16px;
+  transition: border-color 0.3s;
+  box-sizing: border-box;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: #2e7d32;
+}
+
+.form-group input:disabled,
+.form-group select:disabled {
+  background-color: #f5f5f5;
+  cursor: not-allowed;
+}
+
+.country-select {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 16px;
+  transition: border-color 0.3s;
+  box-sizing: border-box;
+  background-color: white;
+}
+
+.country-select:focus {
+  outline: none;
+  border-color: #2e7d32;
+}
+
+.phone-code-hint {
+  font-size: 14px;
+  font-weight: normal;
+  color: #2e7d32;
+  margin-left: 8px;
+}
+
+.loading-countries {
+  padding: 12px 16px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  background-color: #f5f5f5;
+  color: #757575;
+  font-size: 14px;
+  text-align: center;
+}
+
+.form-help {
+  display: block;
+  font-size: 12px;
+  color: #757575;
+  margin-top: 4px;
+  font-style: italic;
+}
+
+.success-message {
+  background-color: #4caf50;
+  color: white;
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-top: 16px;
+  text-align: center;
+  font-size: 14px;
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.edit-button,
+.save-button,
+.cancel-button,
+.settings-button {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.edit-button {
+  background-color: #2e7d32;
+  color: white;
+  width: 100%;
+}
+
+.edit-button:hover {
+  background-color: #1b5e20;
+}
+
+.save-button {
+  background-color: #2e7d32;
+  color: white;
+  flex: 1;
+}
+
+.save-button:hover {
+  background-color: #1b5e20;
+}
+
+.cancel-button {
+  background-color: #f5f5f5;
+  color: #212121;
+  flex: 1;
+}
+
+.cancel-button:hover {
+  background-color: #e0e0e0;
+}
+
+.settings-button {
+  background-color: #f44336;
+  color: white;
+  width: 100%;
+}
+
+.settings-button:hover {
+  background-color: #d32f2f;
+}
+
+.currency-select {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 16px;
+  transition: border-color 0.3s;
+  box-sizing: border-box;
+  font-family: inherit;
+  background-color: white;
+  cursor: pointer;
+}
+
+.currency-select:focus {
+  outline: none;
+  border-color: #2e7d32;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .settings-header {
+    padding: 20px 16px;
+  }
+
+  .settings-title {
+    font-size: 20px;
+  }
+
+  .settings-content {
+    padding: 20px 16px;
+  }
+
+  .settings-section {
+    padding: 16px;
+    margin-bottom: 20px;
+  }
+
+  .section-title {
+    font-size: 16px;
+  }
+
+  .profile-info {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .profile-avatar {
+    width: 80px;
+    height: 80px;
+    font-size: 28px;
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+
+  .edit-button,
+  .save-button,
+  .cancel-button,
+  .settings-button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .settings-header {
+    padding: 16px;
+  }
+
+  .settings-title {
+    font-size: 18px;
+  }
+
+  .settings-content {
+    padding: 16px;
+  }
+
+  .settings-section {
+    padding: 12px;
+  }
+
+  .profile-avatar {
+    width: 64px;
+    height: 64px;
+    font-size: 24px;
+  }
+
+  .profile-name {
+    font-size: 16px;
+  }
+
+  .profile-email {
+    font-size: 13px;
+  }
+}
+
