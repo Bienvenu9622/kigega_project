@@ -20,7 +20,14 @@ module.exports = (sequelize) => {
       type: DataTypes.STRING,
       allowNull: false,
       validate: {
-        len: [6, 255]
+        len: [8, 128],
+        isStrongPassword(value) {
+          // Vérifier que le mot de passe contient au moins une majuscule, une minuscule, un chiffre et un caractère spécial
+          const strongPasswordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]/;
+          if (!strongPasswordRegex.test(value)) {
+            throw new Error('Le mot de passe doit contenir au moins 8 caractères, une majuscule, une minuscule, un chiffre et un caractère spécial (@$!%*?&)');
+          }
+        }
       }
     },
     firstName: {

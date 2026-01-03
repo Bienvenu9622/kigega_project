@@ -415,6 +415,15 @@
   font-style: italic;
 }
 
+.password-help {
+  display: block;
+  font-size: 12px;
+  color: #757575;
+  margin-top: 6px;
+  line-height: 1.4;
+  font-style: italic;
+}
+
 .phone-code-hint {
   font-size: 14px;
   font-weight: normal;

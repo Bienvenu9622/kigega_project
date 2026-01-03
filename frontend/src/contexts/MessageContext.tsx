@@ -91,6 +91,7 @@ export const MessageProvider: React.FC<MessageProviderProps> = ({ children }) =>
       }, 30000);
       return () => clearInterval(interval);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isAuthenticated]);
 
   return (

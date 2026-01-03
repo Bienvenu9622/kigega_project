@@ -34,8 +34,15 @@ const ResetPasswordScreen: React.FC = () => {
       return;
     }
 
-    if (password.length < 6) {
-      setError('Le mot de passe doit contenir au moins 6 caractères');
+    // Validation du mot de passe
+    if (password.length < 8) {
+      setError('Le mot de passe doit contenir au moins 8 caractères');
+      return;
+    }
+
+    const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]/;
+    if (!passwordRegex.test(password)) {
+      setError('Le mot de passe doit contenir au moins une majuscule, une minuscule, un chiffre et un caractère spécial (@$!%*?&)');
       return;
     }
 
@@ -127,6 +134,9 @@ const ResetPasswordScreen: React.FC = () => {
                   {showPassword ? React.createElement(Icons.VisibilityOff as React.ComponentType<any>) : React.createElement(Icons.Visibility as React.ComponentType<any>)}
                 </button>
               </div>
+              <small className="password-help">
+                Le mot de passe doit contenir au moins 8 caractères, une majuscule, une minuscule, un chiffre et un caractère spécial (@$!%*?&)
+              </small>
             </div>
 
             <div className="form-group">

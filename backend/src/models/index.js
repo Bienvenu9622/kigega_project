@@ -32,6 +32,7 @@ const Expense = require('./Expense')(sequelize);
 const Category = require('./Category')(sequelize);
 const Budget = require('./Budget')(sequelize);
 const NotificationSettings = require('./NotificationSettings')(sequelize);
+const InternalMessage = require('./InternalMessage')(sequelize);
 
 // Définition des associations
 User.hasMany(Expense, { foreignKey: 'user_id', as: 'expenses' });
@@ -42,6 +43,9 @@ Budget.belongsTo(User, { foreignKey: 'user_id', as: 'user' });
 
 User.hasOne(NotificationSettings, { foreignKey: 'user_id', as: 'notificationSettings' });
 NotificationSettings.belongsTo(User, { foreignKey: 'user_id', as: 'user' });
+
+User.hasMany(InternalMessage, { foreignKey: 'user_id', as: 'messages' });
+InternalMessage.belongsTo(User, { foreignKey: 'user_id', as: 'user' });
 
 Category.hasMany(Expense, { foreignKey: 'category_id', as: 'expenses' });
 Expense.belongsTo(Category, { foreignKey: 'category_id', as: 'category' });
@@ -56,7 +60,8 @@ module.exports = {
   Expense,
   Category,
   Budget,
-  NotificationSettings
+  NotificationSettings,
+  InternalMessage
 };
 
 

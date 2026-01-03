@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import messageService, { InternalMessage } from '../services/messageService';
 import { Icons } from '../utils/icons';
+import Layout from '../components/Layout';
 import './MessagesScreen.css';
 
 const MessagesScreen: React.FC = () => {
@@ -18,6 +19,7 @@ const MessagesScreen: React.FC = () => {
       loadMessages();
       loadUnreadCount();
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isAuthenticated, filter]);
 
   const loadMessages = async () => {
@@ -120,7 +122,8 @@ const MessagesScreen: React.FC = () => {
   }
 
   return (
-    <div className="messages-screen">
+    <Layout>
+      <div className="messages-screen">
       <div className="messages-container">
         <div className="messages-header">
           <h1>Messages</h1>
@@ -228,7 +231,8 @@ const MessagesScreen: React.FC = () => {
           </div>
         </div>
       )}
-    </div>
+      </div>
+    </Layout>
   );
 };
 

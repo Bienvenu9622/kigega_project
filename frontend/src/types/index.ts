@@ -6,6 +6,7 @@ export interface User {
   phoneNumber?: string;
   whatsappNumber?: string;
   country?: string;
+  role?: 'user' | 'admin';
   createdAt: string;
   updatedAt: string;
 }
@@ -26,9 +27,18 @@ export interface Budget {
   userId: string;
   amount: number;
   categoryId?: string | null;
-  period: 'monthly' | 'yearly';
+  categoryName?: string | null;
+  period: 'weekly' | 'monthly' | 'yearly';
   startDate: string;
   endDate: string;
+  description?: string | null;
+  alertThreshold?: number;
+  isGlobal?: boolean;
+  isActive?: boolean;
+  spentAmount?: number;
+  remainingAmount?: number;
+  percentageUsed?: number;
+  isOverBudget?: boolean;
   createdAt: string;
   updatedAt: string;
 }

@@ -10,10 +10,17 @@ const registerSchema = Joi.object({
     'string.email': 'Veuillez fournir un email valide',
     'any.required': 'L\'email est requis'
   }),
-  password: Joi.string().min(6).required().messages({
-    'string.min': 'Le mot de passe doit contenir au moins 6 caractères',
-    'any.required': 'Le mot de passe est requis'
-  }),
+  password: Joi.string()
+    .min(8)
+    .max(128)
+    .pattern(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]/)
+    .required()
+    .messages({
+      'string.min': 'Le mot de passe doit contenir au moins 8 caractères',
+      'string.max': 'Le mot de passe ne peut pas dépasser 128 caractères',
+      'string.pattern.base': 'Le mot de passe doit contenir au moins une majuscule, une minuscule, un chiffre et un caractère spécial (@$!%*?&)',
+      'any.required': 'Le mot de passe est requis'
+    }),
   firstName: Joi.string().min(1).max(50).required().messages({
     'string.min': 'Le prénom est requis',
     'string.max': 'Le prénom ne peut pas dépasser 50 caractères',
@@ -50,10 +57,17 @@ const resetPasswordSchema = Joi.object({
   token: Joi.string().required().messages({
     'any.required': 'Le token est requis'
   }),
-  password: Joi.string().min(6).required().messages({
-    'string.min': 'Le mot de passe doit contenir au moins 6 caractères',
-    'any.required': 'Le mot de passe est requis'
-  })
+  password: Joi.string()
+    .min(8)
+    .max(128)
+    .pattern(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]/)
+    .required()
+    .messages({
+      'string.min': 'Le mot de passe doit contenir au moins 8 caractères',
+      'string.max': 'Le mot de passe ne peut pas dépasser 128 caractères',
+      'string.pattern.base': 'Le mot de passe doit contenir au moins une majuscule, une minuscule, un chiffre et un caractère spécial (@$!%*?&)',
+      'any.required': 'Le mot de passe est requis'
+    })
 });
 
 const updateProfileSchema = Joi.object({
@@ -67,10 +81,17 @@ const changePasswordSchema = Joi.object({
   currentPassword: Joi.string().required().messages({
     'any.required': 'Le mot de passe actuel est requis'
   }),
-  newPassword: Joi.string().min(6).required().messages({
-    'string.min': 'Le nouveau mot de passe doit contenir au moins 6 caractères',
-    'any.required': 'Le nouveau mot de passe est requis'
-  })
+  newPassword: Joi.string()
+    .min(8)
+    .max(128)
+    .pattern(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]/)
+    .required()
+    .messages({
+      'string.min': 'Le nouveau mot de passe doit contenir au moins 8 caractères',
+      'string.max': 'Le nouveau mot de passe ne peut pas dépasser 128 caractères',
+      'string.pattern.base': 'Le nouveau mot de passe doit contenir au moins une majuscule, une minuscule, un chiffre et un caractère spécial (@$!%*?&)',
+      'any.required': 'Le nouveau mot de passe est requis'
+    })
 });
 
 // Contrôleurs

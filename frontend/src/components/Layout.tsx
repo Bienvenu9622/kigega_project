@@ -18,8 +18,10 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
   const navItems = [
     { path: '/home', Icon: Icons.Dashboard, label: 'Accueil' },
     { path: '/expenses', Icon: Icons.Receipt, label: 'Dépenses' },
+    { path: '/budgets', Icon: Icons.Money, label: 'Budgets' },
     { path: '/statistics', Icon: Icons.BarChart, label: 'Statistiques' },
     { path: '/messages', Icon: Icons.Mail, label: 'Messages', badge: unreadCount > 0 ? unreadCount : undefined },
+    ...(user?.role === 'admin' ? [{ path: '/admin', Icon: Icons.Settings, label: 'Admin' }] : []),
     { path: '/settings', Icon: Icons.Settings, label: 'Paramètres' },
   ];
 

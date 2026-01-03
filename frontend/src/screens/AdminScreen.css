@@ -1,0 +1,378 @@
+.admin-screen {
+  padding: 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.admin-header {
+  margin-bottom: 30px;
+}
+
+.admin-header h1 {
+  margin: 0 0 10px 0;
+  font-size: 28px;
+  color: #333;
+}
+
+.admin-subtitle {
+  color: #666;
+  font-size: 14px;
+  margin: 0;
+}
+
+.admin-tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 30px;
+  border-bottom: 2px solid #e0e0e0;
+}
+
+.admin-tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  color: #666;
+  transition: all 0.3s;
+}
+
+.admin-tab:hover {
+  color: #005A9C;
+  background: #f0f7ff;
+}
+
+.admin-tab.active {
+  color: #005A9C;
+  border-bottom-color: #005A9C;
+}
+
+.tab-icon {
+  font-size: 18px;
+}
+
+.admin-error {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.error-icon {
+  margin-bottom: 20px;
+}
+
+.admin-error h2 {
+  color: #ff4444;
+  margin: 0 0 10px 0;
+}
+
+.admin-error p {
+  color: #666;
+  margin: 5px 0;
+}
+
+.error-subtitle {
+  font-size: 14px;
+  color: #999;
+}
+
+.admin-error-message {
+  padding: 15px;
+  background: #fee;
+  color: #c33;
+  border-radius: 6px;
+  margin-bottom: 20px;
+}
+
+.admin-loading {
+  text-align: center;
+  padding: 40px;
+  color: #666;
+}
+
+/* Statistiques */
+.admin-stats {
+  margin-top: 20px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.stat-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.stat-icon.users {
+  background: #e3f2fd;
+  color: #1976d2;
+}
+
+.stat-icon.active {
+  background: #e8f5e9;
+  color: #388e3c;
+}
+
+.stat-icon.admin {
+  background: #fff3e0;
+  color: #f57c00;
+}
+
+.stat-icon.expenses {
+  background: #fce4ec;
+  color: #c2185b;
+}
+
+.stat-icon.users-expenses {
+  background: #f3e5f5;
+  color: #7b1fa2;
+}
+
+.stat-icon.regular {
+  background: #e0f2f1;
+  color: #00796b;
+}
+
+.stat-icon .icon {
+  font-size: 28px;
+}
+
+.stat-content h3 {
+  margin: 0 0 5px 0;
+  font-size: 32px;
+  font-weight: 700;
+  color: #333;
+}
+
+.stat-content p {
+  margin: 0;
+  font-size: 14px;
+  color: #666;
+}
+
+/* Utilisateurs */
+.admin-users {
+  margin-top: 20px;
+}
+
+.users-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.users-header h2 {
+  margin: 0;
+  font-size: 20px;
+  color: #333;
+}
+
+.users-count {
+  color: #666;
+  font-size: 14px;
+}
+
+.users-table {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.users-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.users-table thead {
+  background: #f5f5f5;
+}
+
+.users-table th {
+  padding: 15px;
+  text-align: left;
+  font-weight: 600;
+  color: #333;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.users-table td {
+  padding: 15px;
+  border-top: 1px solid #f0f0f0;
+  color: #666;
+  font-size: 14px;
+}
+
+.users-table tbody tr:hover {
+  background: #f9f9f9;
+}
+
+.role-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.role-badge.admin {
+  background: #fff3e0;
+  color: #f57c00;
+}
+
+.role-badge.user {
+  background: #e3f2fd;
+  color: #1976d2;
+}
+
+/* Dépenses */
+.admin-expenses {
+  margin-top: 20px;
+}
+
+.expenses-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.expenses-header h2 {
+  margin: 0;
+  font-size: 20px;
+  color: #333;
+}
+
+.expenses-count {
+  color: #666;
+  font-size: 14px;
+}
+
+.expenses-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.expense-item {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.expense-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.expense-user {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+.expense-user strong {
+  color: #333;
+  font-size: 16px;
+}
+
+.user-email {
+  color: #999;
+  font-size: 12px;
+}
+
+.expense-details {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.expense-category {
+  padding: 6px 12px;
+  background: #f0f0f0;
+  border-radius: 6px;
+  font-size: 14px;
+  color: #666;
+}
+
+.expense-amount {
+  font-size: 18px;
+  font-weight: 700;
+  color: #005A9C;
+}
+
+.expense-description {
+  color: #666;
+  font-size: 14px;
+  margin-bottom: 10px;
+  font-style: italic;
+}
+
+.expense-date {
+  color: #999;
+  font-size: 12px;
+}
+
+@media (max-width: 768px) {
+  .admin-screen {
+    padding: 15px;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .users-table {
+    overflow-x: auto;
+  }
+
+  .users-table table {
+    min-width: 600px;
+  }
+
+  .admin-tabs {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .admin-tab {
+    white-space: nowrap;
+  }
+}
+

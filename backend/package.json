@@ -13,6 +13,7 @@
     "smart:dev": "nodemon start-smart.js",
     "test": "jest",
     "migrate": "node src/utils/migrate.js",
+    "create-db": "node src/scripts/create-database.js",
     "view-users": "node src/scripts/view-users.js",
     "view-users-demo": "node src/scripts/view-users-demo.js",
     "setup-production": "node setup-production.js"

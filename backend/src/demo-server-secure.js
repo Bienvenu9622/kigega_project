@@ -257,6 +257,21 @@ let users = [
     country: 'BI', // Burundi par défaut
     googleId: null,
     provider: 'local',
+    role: 'user', // Rôle par défaut
+    createdAt: new Date(),
+    updatedAt: new Date()
+  },
+  {
+    id: 'admin-1',
+    email: 'admin@student.com',
+    firstName: 'Admin',
+    lastName: 'Système',
+    phoneNumber: '+25712345679',
+    whatsappNumber: '+25712345679',
+    country: 'BI',
+    googleId: null,
+    provider: 'local',
+    role: 'admin', // Rôle administrateur
     createdAt: new Date(),
     updatedAt: new Date()
   }
@@ -303,6 +318,9 @@ if (initializePassportDemo && process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE
     console.warn('⚠️  Passport non initialisé');
   }
 }
+
+// Budgets en mémoire pour le mode démo
+let budgets = [];
 
 let expenses = [
   {
@@ -363,10 +381,17 @@ const registerSchema = Joi.object({
     'string.email': 'L\'email doit être valide',
     'any.required': 'L\'email est requis'
   }),
-  password: Joi.string().min(6).required().messages({
-    'string.min': 'Le mot de passe doit contenir au moins 6 caractères',
-    'any.required': 'Le mot de passe est requis'
-  }),
+  password: Joi.string()
+    .min(8)
+    .max(128)
+    .pattern(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]/)
+    .required()
+    .messages({
+      'string.min': 'Le mot de passe doit contenir au moins 8 caractères',
+      'string.max': 'Le mot de passe ne peut pas dépasser 128 caractères',
+      'string.pattern.base': 'Le mot de passe doit contenir au moins une majuscule, une minuscule, un chiffre et un caractère spécial (@$!%*?&)',
+      'any.required': 'Le mot de passe est requis'
+    }),
   firstName: Joi.string().min(1).max(50).required().messages({
     'any.required': 'Le prénom est requis'
   }),
@@ -511,8 +536,14 @@ app.post('/api/auth/login', loginLimiter, (req, res) => {
   const { email, password } = value;
   
   // Vérifier les identifiants (en production, utiliser bcrypt pour comparer les mots de passe)
+  let user = null;
   if (email === 'demo@student.com' && password === 'demo123') {
-    const user = users[0];
+    user = users[0];
+  } else if (email === 'admin@student.com' && password === 'admin123') {
+    user = users.find(u => u.email === 'admin@student.com');
+  }
+  
+  if (user) {
     const token = generateToken(user.id);
     const refreshToken = generateRefreshToken(user.id);
     
@@ -527,6 +558,7 @@ app.post('/api/auth/login', loginLimiter, (req, res) => {
           lastName: user.lastName,
           phoneNumber: user.phoneNumber,
           whatsappNumber: user.whatsappNumber,
+          role: user.role || 'user',
           country: user.country || 'BI' // Burundi par défaut
         },
         token,
@@ -674,12 +706,24 @@ app.post('/api/auth/reset-password', (req, res) => {
     });
   }
 
-  if (password.length < 6) {
+  // Validation du mot de passe
+  if (password.length < 8) {
     return res.status(400).json({
       success: false,
       error: {
         message: 'Mot de passe invalide',
-        details: 'Le mot de passe doit contenir au moins 6 caractères'
+        details: 'Le mot de passe doit contenir au moins 8 caractères'
+      }
+    });
+  }
+
+  const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]/;
+  if (!passwordRegex.test(password)) {
+    return res.status(400).json({
+      success: false,
+      error: {
+        message: 'Mot de passe invalide',
+        details: 'Le mot de passe doit contenir au moins une majuscule, une minuscule, un chiffre et un caractère spécial (@$!%*?&)'
       }
     });
   }
@@ -1132,23 +1176,224 @@ app.get('/api/categories', (req, res) => {
 
 // Routes des budgets - PROTÉGÉES
 app.get('/api/budgets', authenticate, (req, res) => {
-  res.json({
-    success: true,
-    data: {
-      budgets: [
-        {
-          id: '1',
-          userId: req.user.id,
-          amount: 1000,
-          period: 'monthly',
-          startDate: new Date().toISOString().split('T')[0],
-          endDate: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
-          isGlobal: true,
-          isActive: true
+  try {
+    const userId = req.user.id;
+    
+    // Filtrer les budgets de l'utilisateur
+    const userBudgets = budgets.filter(budget => String(budget.userId) === String(userId));
+    
+    // Calculer les montants dépensés pour chaque budget
+    const budgetsWithSpent = userBudgets.map(budget => {
+      const budgetExpenses = expenses.filter(expense => {
+        const expenseDate = new Date(expense.date);
+        const startDate = new Date(budget.startDate);
+        const endDate = new Date(budget.endDate);
+        
+        return String(expense.userId) === String(userId) &&
+               expenseDate >= startDate &&
+               expenseDate <= endDate &&
+               (!budget.categoryId || expense.category === budget.categoryName);
+      });
+      
+      const spentAmount = budgetExpenses.reduce((sum, exp) => sum + parseFloat(exp.amount || 0), 0);
+      const remainingAmount = parseFloat(budget.amount) - spentAmount;
+      const percentageUsed = budget.amount > 0 ? (spentAmount / parseFloat(budget.amount)) * 100 : 0;
+      
+      return {
+        ...budget,
+        spentAmount,
+        remainingAmount,
+        percentageUsed: Math.round(percentageUsed),
+        isOverBudget: remainingAmount < 0
+      };
+    });
+    
+    res.json({
+      success: true,
+      data: {
+        budgets: budgetsWithSpent
+      }
+    });
+  } catch (error) {
+    console.error('Erreur lors de la récupération des budgets:', error);
+    res.status(500).json({
+      success: false,
+      error: {
+        message: 'Erreur lors de la récupération des budgets',
+        details: error.message
+      }
+    });
+  }
+});
+
+app.post('/api/budgets', authenticate, optionalCSRF, (req, res) => {
+  try {
+    const userId = req.user.id;
+    const { amount, categoryId, categoryName, period, startDate, endDate, description, alertThreshold } = req.body;
+    
+    // Validation
+    if (!amount || amount <= 0) {
+      return res.status(400).json({
+        success: false,
+        error: {
+          message: 'Montant invalide',
+          details: 'Le montant doit être supérieur à 0'
         }
-      ]
+      });
     }
-  });
+    
+    if (!period || !['weekly', 'monthly', 'yearly'].includes(period)) {
+      return res.status(400).json({
+        success: false,
+        error: {
+          message: 'Période invalide',
+          details: 'La période doit être weekly, monthly ou yearly'
+        }
+      });
+    }
+    
+    if (!startDate || !endDate) {
+      return res.status(400).json({
+        success: false,
+        error: {
+          message: 'Dates invalides',
+          details: 'Les dates de début et de fin sont requises'
+        }
+      });
+    }
+    
+    // Créer le budget
+    const newBudget = {
+      id: `budget-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
+      userId: String(userId),
+      amount: parseFloat(amount),
+      categoryId: categoryId || null,
+      categoryName: categoryName || null,
+      period,
+      startDate,
+      endDate,
+      description: description || null,
+      alertThreshold: alertThreshold || 80,
+      isGlobal: !categoryId,
+      isActive: true,
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString()
+    };
+    
+    budgets.push(newBudget);
+    
+    res.status(201).json({
+      success: true,
+      message: 'Budget créé avec succès',
+      data: {
+        budget: newBudget
+      }
+    });
+  } catch (error) {
+    console.error('Erreur lors de la création du budget:', error);
+    res.status(500).json({
+      success: false,
+      error: {
+        message: 'Erreur lors de la création du budget',
+        details: error.message
+      }
+    });
+  }
+});
+
+app.put('/api/budgets/:id', authenticate, optionalCSRF, (req, res) => {
+  try {
+    const userId = req.user.id;
+    const budgetId = req.params.id;
+    const { amount, categoryId, categoryName, period, startDate, endDate, description, alertThreshold, isActive } = req.body;
+    
+    // Trouver le budget
+    const budgetIndex = budgets.findIndex(
+      b => String(b.id) === String(budgetId) && String(b.userId) === String(userId)
+    );
+    
+    if (budgetIndex === -1) {
+      return res.status(404).json({
+        success: false,
+        error: {
+          message: 'Budget non trouvé',
+          details: 'Le budget demandé n\'existe pas ou ne vous appartient pas'
+        }
+      });
+    }
+    
+    // Mettre à jour le budget
+    const budget = budgets[budgetIndex];
+    if (amount !== undefined) budget.amount = parseFloat(amount);
+    if (categoryId !== undefined) {
+      budget.categoryId = categoryId || null;
+      budget.categoryName = categoryName || null;
+      budget.isGlobal = !categoryId;
+    }
+    if (period !== undefined) budget.period = period;
+    if (startDate !== undefined) budget.startDate = startDate;
+    if (endDate !== undefined) budget.endDate = endDate;
+    if (description !== undefined) budget.description = description;
+    if (alertThreshold !== undefined) budget.alertThreshold = alertThreshold;
+    if (isActive !== undefined) budget.isActive = isActive;
+    budget.updatedAt = new Date().toISOString();
+    
+    res.json({
+      success: true,
+      message: 'Budget mis à jour avec succès',
+      data: {
+        budget
+      }
+    });
+  } catch (error) {
+    console.error('Erreur lors de la mise à jour du budget:', error);
+    res.status(500).json({
+      success: false,
+      error: {
+        message: 'Erreur lors de la mise à jour du budget',
+        details: error.message
+      }
+    });
+  }
+});
+
+app.delete('/api/budgets/:id', authenticate, optionalCSRF, (req, res) => {
+  try {
+    const userId = req.user.id;
+    const budgetId = req.params.id;
+    
+    // Trouver le budget
+    const budgetIndex = budgets.findIndex(
+      b => String(b.id) === String(budgetId) && String(b.userId) === String(userId)
+    );
+    
+    if (budgetIndex === -1) {
+      return res.status(404).json({
+        success: false,
+        error: {
+          message: 'Budget non trouvé',
+          details: 'Le budget demandé n\'existe pas ou ne vous appartient pas'
+        }
+      });
+    }
+    
+    // Supprimer le budget
+    budgets.splice(budgetIndex, 1);
+    
+    res.json({
+      success: true,
+      message: 'Budget supprimé avec succès'
+    });
+  } catch (error) {
+    console.error('Erreur lors de la suppression du budget:', error);
+    res.status(500).json({
+      success: false,
+      error: {
+        message: 'Erreur lors de la suppression du budget',
+        details: error.message
+      }
+    });
+  }
 });
 
 // Routes des notifications - PROTÉGÉES
@@ -1333,6 +1578,126 @@ app.post('/api/notifications/test', authenticate, (req, res) => {
   });
 });
 
+// Routes Admin - PROTÉGÉES
+app.get('/api/admin/users', authenticate, adminAuth, (req, res) => {
+  try {
+    const usersList = users.map(user => ({
+      id: user.id,
+      email: user.email,
+      firstName: user.firstName,
+      lastName: user.lastName,
+      phoneNumber: user.phoneNumber,
+      whatsappNumber: user.whatsappNumber,
+      country: user.country,
+      role: user.role || 'user',
+      isActive: true,
+      createdAt: user.createdAt,
+      updatedAt: user.updatedAt
+    }));
+
+    res.json({
+      success: true,
+      data: {
+        users: usersList,
+        total: usersList.length
+      }
+    });
+  } catch (error) {
+    console.error('Erreur lors de la récupération des utilisateurs:', error);
+    res.status(500).json({
+      success: false,
+      error: {
+        message: 'Erreur lors de la récupération des utilisateurs',
+        details: error.message
+      }
+    });
+  }
+});
+
+app.get('/api/admin/users/stats', authenticate, adminAuth, (req, res) => {
+  try {
+    const totalUsers = users.length;
+    const activeUsers = users.filter(u => u.isActive !== false).length;
+    const adminUsers = users.filter(u => u.role === 'admin').length;
+    const regularUsers = users.filter(u => (u.role || 'user') === 'user').length;
+    
+    const expensesByUser = {};
+    expenses.forEach(exp => {
+      const userId = String(exp.userId);
+      if (!expensesByUser[userId]) {
+        expensesByUser[userId] = 0;
+      }
+      expensesByUser[userId]++;
+    });
+
+    const usersWithExpenses = Object.keys(expensesByUser).length;
+
+    res.json({
+      success: true,
+      data: {
+        totalUsers,
+        activeUsers,
+        adminUsers,
+        regularUsers,
+        usersWithExpenses,
+        totalExpenses: expenses.length,
+        inactiveUsers: totalUsers - activeUsers
+      }
+    });
+  } catch (error) {
+    console.error('Erreur lors de la récupération des statistiques:', error);
+    res.status(500).json({
+      success: false,
+      error: {
+        message: 'Erreur lors de la récupération des statistiques',
+        details: error.message
+      }
+    });
+  }
+});
+
+app.get('/api/admin/expenses', authenticate, adminAuth, (req, res) => {
+  try {
+    const { limit = 100, offset = 0 } = req.query;
+    
+    const expensesWithUsers = expenses.map(expense => {
+      const user = users.find(u => String(u.id) === String(expense.userId));
+      return {
+        ...expense,
+        user: user ? {
+          id: user.id,
+          email: user.email,
+          firstName: user.firstName,
+          lastName: user.lastName
+        } : null
+      };
+    });
+
+    expensesWithUsers.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+
+    const total = expensesWithUsers.length;
+    const paginatedExpenses = expensesWithUsers.slice(parseInt(offset), parseInt(offset) + parseInt(limit));
+
+    res.json({
+      success: true,
+      data: {
+        expenses: paginatedExpenses,
+        total,
+        hasMore: parseInt(offset) + parseInt(limit) < total
+      }
+    });
+  } catch (error) {
+    console.error('Erreur lors de la récupération des dépenses:', error);
+    res.status(500).json({
+      success: false,
+      error: {
+        message: 'Erreur lors de la récupération des dépenses',
+        details: error.message
+      }
+    });
+  }
+});
+
 // Route de démonstration - Publique mais limitée
 app.get('/api/demo', (req, res) => {
   res.json({
@@ -1403,8 +1768,12 @@ app.listen(PORT, () => {
   console.log(`🏥 Health check: http://localhost:${PORT}/health`);
   console.log(`🎯 Mode démonstration sécurisé: http://localhost:${PORT}/api/demo`);
   console.log(`\n📋 Identifiants de démonstration:`);
-  console.log(`   Email: demo@student.com`);
-  console.log(`   Mot de passe: demo123`);
+  console.log(`   Utilisateur:`);
+  console.log(`     Email: demo@student.com`);
+  console.log(`     Mot de passe: demo123`);
+  console.log(`   Administrateur:`);
+  console.log(`     Email: admin@student.com`);
+  console.log(`     Mot de passe: admin123`);
   console.log(`\n🔒 Sécurité activée:`);
   console.log(`   ✅ Authentification JWT`);
   console.log(`   ✅ Validation des entrées (Joi)`);
@@ -1416,6 +1785,9 @@ app.listen(PORT, () => {
   console.log(`   ✅ Quotidiennes par WhatsApp (20h00)`);
   console.log(`   ✅ Hebdomadaires par Email (Dimanche 20h00)`);
   console.log(`\n✅ Routes enregistrées:`);
+  console.log(`   GET  /api/admin/users - Liste des utilisateurs (Admin)`);
+  console.log(`   GET  /api/admin/users/stats - Statistiques (Admin)`);
+  console.log(`   GET  /api/admin/expenses - Toutes les dépenses (Admin)`);
   if (passport && process.env.GOOGLE_CLIENT_ID) {
     console.log(`   GET  /api/auth/google - Authentification Google OAuth`);
     console.log(`   GET  /api/auth/google/callback - Callback Google OAuth`);
